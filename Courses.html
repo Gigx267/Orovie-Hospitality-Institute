@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses | Orovie Hospitality Institute</title>
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #b8926a; 
+            --bg: #fdfcfb;     
+            --ink: #1a1a1a;    
+            --muted: #7a7a7a;
+            --white: #ffffff;
+            --transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 30px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            background: rgba(253, 252, 251, 0.95);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Cormorant Garamond'; font-size: 1.5rem; letter-spacing: 2px; text-decoration: none; color: var(--ink); }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 200px 5% 80px;
+            text-align: center;
+            background: #fff;
+        }
+        .header-subtitle { text-transform: uppercase; letter-spacing: 5px; font-size: 0.7rem; color: var(--accent); font-weight: 600; }
+        .header-title { font-size: clamp(3rem, 5vw, 5rem); margin-top: 10px; }
+
+        /* --- COURSES GRID --- */
+        .courses-section {
+            padding: 60px 5% 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            /* Adjusted minmax to 400px to give larger images more horizontal space */
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .course-card {
+            background: #fff;
+            border: 1px solid #eee;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 700px; /* Ensures the card feels grand */
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        /* --- BIGGER IMAGES STYLE --- */
+        .course-img {
+            height: 450px; /* Increased from 250px */
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Use 'contain' if you want zero cropping, 'cover' for full bleed */
+            transition: transform 1.2s;
+        }
+
+        .course-card:hover .course-img img {
+            transform: scale(1.05);
+        }
+
+        .course-body {
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        .course-body .cat {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .course-body h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .course-body p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .course-footer {
+            padding: 0 40px 40px;
+        }
+
+        .learn-more {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        /* --- METHODOLOGY --- */
+        .methodology {
+            background: var(--ink);
+            color: var(--white);
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .method-text h2 { font-size: 3rem; margin-bottom: 20px; }
+        .method-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .stat-item h4 { font-size: 2.5rem; color: var(--accent); font-family: 'Cormorant Garamond'; }
+        .stat-item p { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa; }
+
+        footer {
+            padding: 60px 5%;
+            background: #f4f1ee;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 992px) {
+            .methodology { grid-template-columns: 1fr; text-align: center; }
+            .method-stats { justify-content: center; }
+            .nav-links { display: none; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .course-img { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Orovie Hospitality Institute</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Courses.html" style="color: var(--accent);">Courses</a></li>
+            <li><a href="Mission.html">Mission</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <a href="Contact.html" class="btn-luxury" style="padding: 10px 20px; text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; border: 1px solid var(--ink);">ENQUIRE</a>
+    </nav>
+
+    <header class="page-header">
+        <span class="header-subtitle" data-aos="fade-up">Professional Programs</span>
+        <h1 class="header-title" data-aos="fade-up" data-aos-delay="200">Our Specializations</h1>
+    </header>
+
+    <section class="courses-section">
+        <div class="courses-grid">
+            
+            <div class="course-card" data-aos="fade-up">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/28/b3/82/28b38256d24a580ab1047cf01b8acf7f.jpg" alt="Culinary Arts"></div>
+                <div class="course-body">
+                    <span class="cat">Gastronomy</span>
+                    <h3>Culinary Arts</h3>
+                    <p>Master the fundamental and advanced techniques of global cuisine, from knife skills to fine dining presentation.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="course-img"><img src="https://i.pinimg.com/736x/fe/8f/53/fe8f53f7c8eade78671d2d6071fc367f.jpg" alt="Baking and Pastry Arts"></div>
+                <div class="course-body">
+                    <span class="cat">Patisserie</span>
+                    <h3>Baking & Pastry Arts</h3>
+                    <p>Discover the science behind the art of baking, including artisan breads, French pastries, and confectionery.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/09/9a/85/099a85c20235321aebff6026a59b0d7a.jpg " alt="Mixology"></div>
+                <div class="course-body">
+                    <span class="cat">Beverage Science</span>
+                    <h3>Bartending & Mixology</h3>
+                    <p>Explore the history and craft of spirits, cocktail creation, and professional bar management.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/06/8c/dc/068cdc73e938d8e959d8e9c79456b6fb.jpg" alt="Hotel Admin"></div>
+                <div class="course-body">
+                    <span class="cat">Management</span>
+                    <h3>Hotel Administration</h3>
+                    <p>A comprehensive study of luxury hotel operations, from front desk management to back-of-house logistics.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/65/56/92/655692ddd315dec34a0394751177f633.jpg" alt="Protocol"></div>
+                <div class="course-body">
+                    <span class="cat">Soft Skills</span>
+                    <h3>Protocol & Etiquette</h3>
+                    <p>Refining personal conduct and diplomatic protocol for high-level social and corporate environments.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="course-img"><img src="https://i.pinimg.com/736x/0f/b8/84/0fb884dc06f6ca4d23add970ebe9015c.jpg " alt="Events"></div>
+                <div class="course-body">
+                    <span class="cat">Operations</span>
+                    <h3>Events Management</h3>
+                    <p>Planning and executing seamless events, from corporate conferences to grand weddings and galas.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up">
+                <div class="course-img"><img src="https://i.pinimg.com/736x/18/3c/7c/183c7c4dc6f23576b1b48efe70da2302.jpg" alt="Tourism"></div>
+                <div class="course-body">
+                    <span class="cat">Travel</span>
+                    <h3>Tourism Management</h3>
+                    <p>Understanding global travel trends and managing destination experiences with a focus on African heritage.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/c6/33/24/c633242999c502a7a4b2fb2f1b2278ca.jpg" alt="Food Service"></div>
+                <div class="course-body">
+                    <span class="cat">Business</span>
+                    <h3>Culinary & Food Service MNGT</h3>
+                    <p>Combining culinary talent with business acumen to manage profitable and sustainable food operations.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="course-img"><img src="https://i.pinimg.com/1200x/5c/79/02/5c7902f6cac48f273886fa8150953491.jpg " alt="Brand Management"></div>
+                <div class="course-body">
+                    <span class="cat">Marketing</span>
+                    <h3>Brand Management</h3>
+                    <p>Learn how to position luxury hospitality brands in a competitive market and build lasting guest loyalty.</p>
+                </div>
+                <div class="course-footer"><a href="Contact.html" class="learn-more">Apply Now</a></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="methodology">
+        <div class="method-text" data-aos="fade-right">
+            <span class="header-subtitle" style="color: var(--accent);">The Orovie Way</span>
+            <h2>Our Education Philosophy</h2>
+            <p>At Orovie, we believe that hospitality cannot be learned solely from a textbook. Our approach is immersive, requiring students to step into the role of a professional from day one.</p>
+            
+            <div class="method-stats">
+                <div class="stat-item">
+                    <h4>90%</h4>
+                    <p>Practical Training</p>
+                </div>
+                <div class="stat-item">
+                    <h4>10%</h4>
+                    <p>Theory & Research</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>Career Support</p>
+                </div>
+            </div>
+        </div>
+        <div class="method-img" data-aos="fade-left">
+            <img src="https://i.pinimg.com/736x/f5/61/8b/f5618b76b297b8782f9d3b455581977d.jpg" alt="Practical Training" style="width: 100%; border-radius: 400px 400px 0 0;">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Orovie Hospitality Institute. Excellence Refined.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+    </script>
+</body>
+</html>
