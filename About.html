@@ -31,21 +31,38 @@
 
         h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
 
-        /* --- NAVIGATION (Consistent with Index) --- */
+        /* --- NAVIGATION --- */
         nav {
             position: fixed;
             top: 0; width: 100%;
-            padding: 30px 5%;
+            padding: 25px 5%;
             display: flex; justify-content: space-between; align-items: center;
             z-index: 1000;
             transition: var(--transition);
-            background: rgba(253, 252, 251, 0.95);
+            background: rgba(253, 252, 251, 0.98);
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
-        .logo { font-family: 'Cormorant Garamond'; font-size: 1.5rem; letter-spacing: 2px; text-decoration: none; color: var(--ink); }
-        .nav-links { display: flex; gap: 40px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        .logo { font-family: 'Cormorant Garamond'; font-size: 1.4rem; letter-spacing: 2px; text-decoration: none; color: var(--ink); z-index: 1002; }
         
+        .nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1002;
+        }
+        .bar {
+            width: 25px;
+            height: 2px;
+            background-color: var(--ink);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
         /* --- PAGE HEADER --- */
         .page-header {
             padding: 200px 5% 100px;
@@ -65,7 +82,6 @@
             gap: 80px;
             align-items: center;
         }
-        .story-image { position: relative; }
         .story-image img { width: 100%; height: 600px; object-fit: cover; border-radius: 300px 300px 0 0; }
         .story-content h2 { font-size: 2.8rem; margin-bottom: 30px; line-height: 1.2; }
         .story-content p { color: var(--muted); margin-bottom: 20px; font-size: 1.05rem; }
@@ -94,38 +110,84 @@
         .value-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
         .value-card p { color: #aaa; font-size: 0.9rem; }
 
-        /* --- LEADERSHIP --- */
-        .leadership {
-            padding: 120px 5%;
-            text-align: center;
+        /* --- PROGRAMS GRID --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 80px;
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        .team-grid {
+        .content-label {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .img-frame img { width: 100%; height: auto; box-shadow: 20px 20px 0px var(--accent); }
+
+        /* --- POSSIBILITIES GRID --- */
+        .possibilities-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-top: 60px;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
+            padding: 50px 5% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        .member-card img { width: 100%; height: 450px; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
-        .member-card:hover img { filter: grayscale(0%); }
-        .member-info { padding: 20px 0; }
-        .member-name { font-size: 1.5rem; margin-bottom: 5px; }
-        .member-role { font-size: 0.75rem; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; font-weight: 600; }
+        .pos-card { padding: 40px; background: #fff; border: 1px solid #eee; text-align: center; transition: var(--transition); }
+        .pos-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .pos-card i { font-size: 2rem; color: var(--accent); margin-bottom: 20px; }
 
-        /* --- FOOTER --- */
-        footer {
-            padding: 80px 5%;
-            background: #f4f1ee;
-            text-align: center;
-            border-top: 1px solid rgba(0,0,0,0.05);
-        }
+        /* --- WEEKEND BANNER --- */
+        .weekend-banner { background: var(--ink); margin: 100px 5%; padding: 80px 40px; text-align: center; border-radius: 4px; }
+        .course-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px; }
+        .tag { padding: 8px 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
 
+        /* --- FAQ SECTION --- */
+        .faq-container { max-width: 800px; margin: 50px auto 100px; text-align: left; padding: 0 5%; }
+        .faq-item { border-bottom: 1px solid #eee; padding: 25px 0; }
+        .faq-question { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { margin-top: 15px; color: var(--muted); font-size: 0.95rem; display: none; }
+        .faq-item:hover .faq-answer { display: block; }
+
+        footer { padding: 80px 5%; background: #f4f1ee; text-align: center; border-top: 1px solid rgba(0,0,0,0.05); }
+
+        /* --- RESPONSIVE DESIGN & MOBILE MENU --- */
         @media (max-width: 992px) {
-            .story-section { grid-template-columns: 1fr; gap: 40px; }
+            .menu-toggle { display: flex; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+                z-index: 1001;
+            }
+
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.2rem; }
+            
+            .desktop-btn { display: none; }
+            .mobile-btn { display: block; border: 1px solid var(--ink); padding: 12px 30px; margin-top: 20px; }
+
+            .story-section, .grid-2 { grid-template-columns: 1fr; gap: 40px; }
             .story-image img { height: 400px; }
-            .nav-links { display: none; } /* Use the mobile menu from index in production */
+            
+            /* Hamburger Animation */
+            .menu-toggle.is-active .bar:nth-child(2) { opacity: 0; }
+            .menu-toggle.is-active .bar:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+            .menu-toggle.is-active .bar:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
         }
     </style>
 </head>
@@ -133,14 +195,23 @@
 
     <nav>
         <a href="index.html" class="logo">Orovie Hospitality Institute</a>
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="About.html" style="color: var(--accent);">About</a></li>
             <li><a href="Courses.html">Courses</a></li>
             <li><a href="Mission.html">Mission</a></li>
             <li><a href="Contact.html">Contact</a></li>
+            <li class="mobile-btn"><a href="Contact.html">ENQUIRE</a></li>
         </ul>
-        <a href="Contact.html" class="btn-luxury" style="text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; border: 1px solid var(--ink); padding: 10px 20px;">ENQUIRE</a>
+        
+        <a href="Contact.html" class="desktop-btn" style="text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 600; border: 1px solid var(--ink); padding: 10px 20px;">ENQUIRE</a>
     </nav>
 
     <header class="page-header">
@@ -149,11 +220,11 @@
     </header>
 
     <section class="story-section">
-        <div class="story-image" data-aos="reveal-right">
-            <img src="https://i.pinimg.com/736x/5f/17/51/5f17515ac4d34e8f9706644222b05260.jpg " alt="Institute Building">
+        <div class="story-image" data-aos="fade-right">
+            <img src="https://i.pinimg.com/736x/5f/17/51/5f17515ac4d34e8f9706644222b05260.jpg" alt="Institute Building">
         </div>
         <div class="story-content" data-aos="fade-left">
-            <span>THE OROVIE STORY</span>
+            <span class="content-label">THE OROVIE STORY</span>
             <h2>Redefining the Standards of African Hospitality</h2>
             <p>Founded on the principles of grace, precision, and cultural richness, Orovie Hospitality Institute was established to bridge the gap between traditional service and international luxury standards.</p>
             <p>For over a decade, we have served as a sanctuary for aspiring hoteliers, chefs, and protocol experts. Our curriculum is designed not just to teach a trade, but to instill a lifestyle of refinement and professional integrity.</p>
@@ -184,56 +255,40 @@
             </div>
         </div>
     </section>
-<section class="grid-2">
+
+    <section class="grid-2">
         <div class="content-side" data-aos="fade-right">
             <span class="content-label">Our Programs</span>
             <h2>Certification of Distinction</h2>
-            <p>Orovie Hospitality Institute offers programs leading to awards of <strong>Certificate, Diploma, and Degree</strong>. To achieve the programme objective, relevant courses are coordinated in sequential order, ensuring a comprehensive educational journey.</p>
-            <p>A vital aspect of these programs is the opportunity provided for students to gain <strong>direct practical experience</strong>. We value our reputation for maintaining exacting and high standards, emphasizing positive work values and ethics through both theoretical and immersive practical training.</p>
-            <p>We take pride in engaging in business with integrity, making decisions based on honesty and ethical behavior that foster mutually beneficial partnerships.</p>
+            <p>Orovie Hospitality Institute offers programs leading to awards of <strong>Certificate, Diploma, and Degree</strong>. To achieve the programme objective, relevant courses are coordinated in sequential order.</p>
+            <p>A vital aspect is the opportunity for students to gain <strong>direct practical experience</strong>. We value our reputation for maintaining exacting and high standards.</p>
         </div>
         <div class="img-frame" data-aos="fade-left">
             <img src="https://i.pinimg.com/1200x/42/cb/b6/42cbb6f5f6806184e28a087796e8f0dd.jpg" alt="Students in training">
         </div>
     </section>
 
-    <section style="background: #fdfcfb;">
+    <section style="background: #fdfcfb; padding: 80px 5%;">
         <div style="text-align: center; margin-bottom: 50px;">
             <span class="content-label">Forward Thinking</span>
             <h2>Unlimited Possibilities</h2>
-            <p style="max-width: 800px; margin: 0 auto;">Our short programs aim to improve personal performance and success levels. For those uncertain about their choices, we awaken the passion that makes the difference in this rapidly growing industry.</p>
         </div>
 
         <div class="possibilities-grid">
             <div class="pos-card" data-aos="fade-up">
                 <i class="fa-solid fa-eye"></i>
                 <h3>Our Vision</h3>
-                <p>To create a better world through education, integrity, and cultural understanding, affirming the all-important need for professionalism across diverse backgrounds.</p>
+                <p>To create a better world through education, integrity, and cultural understanding.</p>
             </div>
             <div class="pos-card" data-aos="fade-up" data-aos-delay="100">
                 <i class="fa-solid fa-rocket"></i>
                 <h3>Our Mission</h3>
-                <p>To provide future hospitality leaders with the practical training and cultural awareness necessary to succeed while fostering international goodwill.</p>
+                <p>To provide future hospitality leaders with the practical training and cultural awareness necessary to succeed.</p>
             </div>
             <div class="pos-card" data-aos="fade-up" data-aos-delay="200">
                 <i class="fa-solid fa-bullseye"></i>
                 <h3>Objective</h3>
-                <p>To produce professionals with leadership qualities capable of taking on roles in both public and private establishments globally.</p>
-            </div>
-            <div class="pos-card" data-aos="fade-up">
-                <i class="fa-solid fa-kitchen-set"></i>
-                <h3>90% Practicals</h3>
-                <p>We operate on a 90% practical and 10% theory ratio. Our facilities are world-class and fully equipped for hands-on learning.</p>
-            </div>
-            <div class="pos-card" data-aos="fade-up" data-aos-delay="100">
-                <i class="fa-solid fa-chalkboard-user"></i>
-                <h3>Expert Instructors</h3>
-                <p>Our approachable instructors bring diverse global experience to a collaborative, real-world learning environment.</p>
-            </div>
-            <div class="pos-card" data-aos="fade-up" data-aos-delay="200">
-                <i class="fa-solid fa-briefcase"></i>
-                <h3>Career Support</h3>
-                <p>We bridge the gap between education and employment by providing students with career opportunities and job recommendations.</p>
+                <p>To produce professionals capable of taking on roles in both public and private establishments globally.</p>
             </div>
         </div>
     </section>
@@ -242,176 +297,29 @@
         <div class="weekend-banner" data-aos="zoom-in">
             <span class="content-label" style="color: var(--accent);">Flexible Learning</span>
             <h2 style="color: #fff; font-size: 2.5rem;">Professional Weekend Courses</h2>
-            <p style="color: #ccc;">Designed for busy individuals seeking professional hospitality skills without compromising their weekday schedule.</p>
             <div class="course-tags">
                 <span class="tag">Culinary Arts</span>
                 <span class="tag">Pastry & Baking</span>
-                <span class="tag">Housekeeping</span>
-                <span class="tag">Front Office</span>
                 <span class="tag">Mixology</span>
-                <span class="tag">Event Planning</span>
             </div>
         </div>
     </section>
 
-    <section style="text-align: center;">
+    <section style="text-align: center; padding: 80px 5%;">
         <span class="content-label">Queries</span>
         <h2>Frequently Asked Questions</h2>
         <div class="faq-container">
             <div class="faq-item">
-                <div class="faq-question">How can I study at Orovie Hospitality Institute? <i class="fa-solid fa-plus"></i></div>
-                <div class="faq-answer">You must have at least 3 credit passes in GCE/SSCE/NECO/NABTEB in Mathematics or English and 2 other subjects. Alternatively, 2 years of field experience is accepted.</div>
+                <div class="faq-question">How can I study at Orovie? <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-answer">At least 3 credit passes in SSCE/NECO/NABTEB or 2 years of field experience is accepted.</div>
             </div>
             <div class="faq-item">
-                <div class="faq-question">Can I study two courses at the same time? <i class="fa-solid fa-plus"></i></div>
-                <div class="faq-answer">Due to the intense program content, you cannot study two courses simultaneously. We suggest starting with your primary passion first.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">Do you provide career counselling? <i class="fa-solid fa-plus"></i></div>
-                <div class="faq-answer">Yes, we provide career counselling for intending students to help them align their skills with industry placements.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">Can I pay off my fees in installments? <i class="fa-solid fa-plus"></i></div>
-                <div class="faq-answer">Yes, we offer a wide range of flexible payment plans. These can be discussed with our Education Consultants.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">What is the duration of programs? <i class="fa-solid fa-plus"></i></div>
-                <div class="faq-answer">We run 3 academic sessions (3-month diplomas) and 2 academic sessions (4-month diplomas) per year, with vocational programs running concurrently.</div>
+                <div class="faq-question">Are fees payable in installments? <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-answer">Yes, we offer flexible payment plans discussed during consultation.</div>
             </div>
         </div>
     </section>
-  
-<style> 
 
-    /* --- PROGRAMS GRID (grid-2) --- */
-.grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 80px;
-    padding: 100px 5%;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-.content-label {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 0.7rem;
-    color: var(--accent);
-    margin-bottom: 15px;
-    font-weight: 600;
-}
-.img-frame img {
-    width: 100%;
-    height: auto;
-    box-shadow: 20px 20px 0px var(--accent); /* Luxury offset border effect */
-}
-
-/* --- POSSIBILITIES GRID --- */
-.possibilities-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    padding: 50px 5% 100px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-.pos-card {
-    padding: 40px;
-    background: #fff;
-    border: 1px solid #eee;
-    text-align: center;
-    transition: var(--transition);
-}
-.pos-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-}
-.pos-card i {
-    font-size: 2rem;
-    color: var(--accent);
-    margin-bottom: 20px;
-}
-.pos-card h3 {
-    margin-bottom: 15px;
-    font-size: 1.5rem;
-}
-.pos-card p {
-    font-size: 0.9rem;
-    color: var(--muted);
-}
-
-/* --- WEEKEND BANNER --- */
-.weekend-banner {
-    background: var(--ink);
-    margin: 100px 5%;
-    padding: 80px 40px;
-    text-align: center;
-    border-radius: 4px;
-}
-.course-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
-}
-.tag {
-    padding: 8px 20px;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #fff;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-.tag:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-/* --- FAQ SECTION --- */
-.faq-container {
-    max-width: 800px;
-    margin: 50px auto 100px;
-    text-align: left;
-    padding: 0 5%;
-}
-.faq-item {
-    border-bottom: 1px solid #eee;
-    padding: 25px 0;
-}
-.faq-question {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: 0.3s;
-}
-.faq-question:hover {
-    color: var(--accent);
-}
-.faq-answer {
-    margin-top: 15px;
-    color: var(--muted);
-    font-size: 0.95rem;
-    display: none; /* Hidden by default, you can toggle with JS if desired */
-}
-
-/* Show answer when active (for basic functionality) */
-.faq-item:hover .faq-answer {
-    display: block;
-}
-
-/* --- RESPONSIVE FIXES --- */
-@media (max-width: 768px) {
-    .grid-2 { grid-template-columns: 1fr; gap: 40px; }
-    .weekend-banner { margin: 50px 0; border-radius: 0; }
-}
-</style>
     <footer>
         <p>&copy; 2024 Orovie Hospitality Institute. Excellence Refined.</p>
     </footer>
@@ -419,6 +327,31 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 1200, once: true });
+
+        // Mobile Menu Logic
+        const menuToggle = document.querySelector('#mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('is-active');
+            navLinks.classList.toggle('active');
+            
+            // Lock background scroll when menu is open
+            if(navLinks.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'initial';
+            }
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('is-active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'initial';
+            });
+        });
     </script>
 </body>
 </html>
